@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sinhgad Girls Hostel – Student Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      min-height: 100vh;
+      background-color: #f9fafb;
+    }
+    .sidebar {
+      background-color: #1e293b;
+      color: white;
+      padding: 20px;
+      width: 220px;
+      min-height: 100vh;
+    }
+    .sidebar h1 {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .menu button {
+      display: block;
+      width: 100%;
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      padding: 10px 0;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .menu button.active {
+      font-weight: bold;
+      color: #60a5fa;
+    }
+    .content {
+      flex-grow: 1;
+      padding: 30px;
+    }
+    .tab-content {
+      display: none;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input, select, textarea, button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+    }
+    ul { margin-top: 10px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h1>Sinhgad Girls Hostel</h1>
+    <div class="menu">
+      <button onclick="showTab('nightout')" class="active">Night Out</button>
+      <button onclick="showTab('complaint')">Complaints</button>
+      <button onclick="showTab('inout')">In/Out Entry</button>
+      <button onclick="showTab('room')">Room Allocation</button>
+      <button onclick="showTab('documents')">Upload Docs</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>Student Dashboard</h2>
+
+    <div id="nightout" class="tab-content" style="display:block">
+      <h3>Night Out Request</h3>
+      <input type="text" placeholder="Reason" />
+      <input type="date" />
+      <input type="date" />
+      <button>Submit Request</button>
+    </div>
+
+    <div id="complaint" class="tab-content">
+      <h3>Register a Complaint</h3>
+      <select>
+        <option>Plumbing</option>
+        <option>Electrical</option>
+        <option>Cleaning</option>
+      </select>
+      <textarea placeholder="Describe the issue..."></textarea>
+      <button>Submit Complaint</button>
+    </div>
+
+    <div id="inout" class="tab-content">
+      <h3>In/Out Entry</h3>
+      <p>Your entry code: <strong>#8371</strong></p>
+      <button>Log Exit</button>
+      <p style="margin-top:10px; font-size: 14px; color: gray;">Last entries:</p>
+      <ul>
+        <li>21 Apr 24 – Out at 6:45 PM</li>
+        <li>20 Apr 24 – In at 10:10 AM</li>
+      </ul>
+    </div>
+
+    <div id="room" class="tab-content">
+      <h3>Room Allocation</h3>
+      <p>Room #304 – You are currently assigned</p>
+      <p style="font-size:14px; color:gray;">Want to change? View available rooms:</p>
+      <ul>
+        <li>Room 308 – 1 Bed Available</li>
+        <li>Room 312 – 2 Beds Available</li>
+      </ul>
+      <button>Request Room Change</button>
+    </div>
+
+    <div id="documents" class="tab-content">
+      <h3>Upload Documents</h3>
+      <input type="file" />
+      <input type="file" />
+      <button>Upload</button>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll(".tab-content").forEach(tab => tab.style.display = "none");
+      document.getElementById(tabId).style.display = "block";
+
+      document.querySelectorAll(".menu button").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
+
